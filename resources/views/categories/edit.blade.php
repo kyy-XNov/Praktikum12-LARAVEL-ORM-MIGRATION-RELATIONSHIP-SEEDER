@@ -13,10 +13,15 @@
                         @csrf
                         @method('PUT')
                         <div class="mb-3">
-                            <label class="form-label">Nama Kategori</label>
-                            <input type="text" name="name" class="form-control" value="{{ $category->name }}" required>
+                            <label for="name" class="form-label">Nama Kategori</label>
+                            <input type="text" id="name" name="name"
+                                class="form-control @error('name') is-invalid @enderror"
+                                value="{{ old('name', $category->name) }}">
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
-                        <button type="submit" class="btn btn-primary">Update</button>
+                        <button type="submit" class="btn btn-success">Update Kategori</button>
                         <a href="{{ route('categories.index') }}" class="btn btn-secondary">Batal</a>
                     </form>
                 </div>

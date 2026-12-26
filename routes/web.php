@@ -19,8 +19,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // 🔥 HACK: Magic Resource Route (Otomatis bikin 7 route sekaligus)
-    Route::resource('categories', CategoryController::class);
-    Route::resource('products', ProductController::class);
+    // Resource routes tanpa show (karena view show belum dibuat)
+    Route::resource('categories', CategoryController::class)->except(['show']);
+    Route::resource('products', ProductController::class)->except(['show']);
 });
+
 require __DIR__.'/auth.php';
